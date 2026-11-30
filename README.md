@@ -81,4 +81,4 @@ cp -R skills/heptabase-cli ~/.agents/skills/heptabase-cli
 <!-- prettier-ignore -->
 | Skill                                 | Description                                                                                                                                                                |
 |---|---|
-| [heptabase-cli](skills/heptabase-cli) | Use Heptabase CLI for search, notes, journals, Space Instructions, the Inbox, tags, cards, files, whiteboard structure and layout, mind-map work, schematic screenshots, goals, courses, and lessons. Points agents to the CLI's own System Manual |
+| [heptabase-cli](skills/heptabase-cli) | Use Heptabase CLI for search, notes, journals, Space Instructions, Heptabase Skills, the Inbox, tags, cards, files, whiteboard structure and layout, mind-map work, schematic screenshots, goals, courses, and lessons. Points agents to the CLI's own System Manual |

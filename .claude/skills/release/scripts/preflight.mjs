@@ -19,6 +19,8 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 
 const SEMVER_RE = /^(\d+)\.(\d+)\.(\d+)$/;
+// Alpha desktop apps print versions like 1.120.0-alpha.1.
+const INSTALLED_VERSION_RE = /^(\d+)\.(\d+)\.(\d+)(-[0-9A-Za-z.-]+)?$/;
 const results = [];
 
 function record(level, name, detail) {
@@ -161,8 +163,13 @@ if (cliMinVersion) {
   if (!cliVersion.ok) {
     record("SKIP", "installed-cli-matches-range", "heptabase CLI not available here; cannot cross-check the range.");
   } else {
-    const installed = parseSemver(cliVersion.output);
-    if (installed && compareSemver(installed, parseSemver(cliMinVersion)) >= 0) {
+    const installedMatch = INSTALLED_VERSION_RE.exec(cliVersion.output);
+    const comparison = installedMatch
+      ? compareSemver(installedMatch.slice(1, 4).map(Number), parseSemver(cliMinVersion))
+      : -1;
+    // A prerelease comes before the release of the same version.
+    const meetsMinimum = comparison > 0 || (comparison === 0 && !installedMatch[4]);
+    if (meetsMinimum) {
       record("PASS", "installed-cli-matches-range", `Installed CLI ${cliVersion.output} meets ${cliRange}.`);
     } else {
       record(

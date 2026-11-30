@@ -16,7 +16,7 @@ Maintainer skills live under [`.claude/skills/`](.claude/skills/). [`.agents/ski
 
 ## Release Process
 
-Release a new version when the Heptabase CLI interface changes or when the CLI version no longer matches the compatibility range declared in `skills/heptabase-cli/SKILL.md`.
+Release a new version when the skill changes. A newer desktop app alone needs no release: `skills/heptabase-cli/SKILL.md` declares only the oldest CLI it needs and leaves command details to the System Manual that ships with each CLI.
 
 Claude Code caches installed plugins by resolved plugin version. This repo uses explicit semantic versions, so users receive updates only when the plugin version changes. Pushing new commits without changing the version is not enough for installed Claude Code users.
 
@@ -47,7 +47,7 @@ Use the bundled scripts from the release skill (they locate the repo root themse
    ```bash
    node .claude/skills/release/scripts/bump-version.mjs patch
    ```
-3. Raise the minimum in `skills/heptabase-cli/SKILL.md` `metadata.heptabase-cli-version-range` (`>=X.Y.Z`) only when the skill starts naming a command or behavior that older CLIs lack (frontmatter and the Prerequisites prose must match). A newer CLI alone does not need a skill release.
+3. Raise the minimum in `skills/heptabase-cli/SKILL.md` `metadata.heptabase-cli-version-range` (`>=X.Y.Z`) only when the skill starts naming a command or behavior that older CLIs lack (frontmatter and the Prerequisites prose must match).
 4. Commit the bump (and any CLI-range edit).
 5. Run preflight and fix any FAILs:
    ```bash
