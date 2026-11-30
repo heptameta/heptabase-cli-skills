@@ -1,6 +1,6 @@
 ---
 name: release
-description: Release a new version of heptabase-cli-skills, the public Agent Skills plugin package for the Heptabase CLI. Use whenever asked to release, publish, ship, tag, or bump the version of this skills package/plugin, to check whether it is release-ready, or to create its GitHub release. Covers version bumping across plugin manifests, preflight validation, tagging, and publishing the GitHub release. Not for releasing the Heptabase desktop app or the heptabase CLI binary itself — those are versioned separately.
+description: Release a new version of heptabase-cli-skills, the public Agent Skills plugin package for the Heptabase CLI. Use whenever asked to release, publish, ship, tag, or bump the version of this skills package/plugin, to check whether it is release-ready, or to create its GitHub release. Covers version bumping across plugin manifests, preflight validation, tagging, and publishing the GitHub release. Not for releasing the Heptabase desktop app, which ships the heptabase CLI.
 allowed-tools: Bash(node *) Bash(npx --yes skills-ref *) Bash(git status *) Bash(git log *) Bash(git tag -l *) Bash(git describe *) Bash(git rev-parse *) Bash(gh release list *) Bash(gh release view *) Bash(gh pr list *)
 disable-model-invocation: true
 metadata:
@@ -16,7 +16,7 @@ This repo ships a public plugin package installed via the Claude Code marketplac
 - **`.claude-plugin/plugin.json` `version` is the single source of truth.** Claude Code resolves the version as: `plugin.json` → `marketplace.json` plugin entry → commit SHA. Never add a `version` to a `marketplace.json` plugin entry — it would silently shadow future strategy changes.
 - **`.cursor-plugin/plugin.json` must mirror the same version** on every release (Cursor reads its version from that file).
 - **Tag format:** `vX.Y.Z` matching the manifest version.
-- **CLI compatibility is a minimum version.** `metadata.heptabase-cli-version-range` in `skills/heptabase-cli/SKILL.md` is `>=X.Y.Z`: the oldest CLI that has every command the skill itself names. The skill leaves command details to the CLI's own System Manual and `--help`, which ship with each CLI, so a newer CLI does not need a new skill release.
+- **CLI compatibility is a minimum version.** `metadata.heptabase-cli-version-range` in `skills/heptabase-cli/SKILL.md` is `>=X.Y.Z`: the oldest CLI that has every command the skill itself names. The skill leaves command details to the CLI's own System Manual and `--help`, which ship with each CLI, so a newer CLI does not need a new skill release. `heptabase --version` prints the Heptabase desktop app version (`1.x`); older desktop apps printed a separate CLI version (`0.x`). Every `1.x` app is newer than every `0.x` CLI, so one minimum compares correctly with both. A new minimum is the oldest `--version` output that has the commands the skill needs: a `0.x` CLI version when older desktop apps already had them, otherwise the first desktop app version that has them.
 - **GitHub release title:** `Compatible with CLI v<minimum> and later`, from that range (e.g. `>=0.10.0` → "Compatible with CLI v0.10.0 and later"). The title states compatibility, not features, and stays identical across releases with the same minimum.
 - **Release notes are auto-generated from merged PR titles** (`--generate-notes`). There is no CHANGELOG file. This means changes should land via PRs with clear conventional-commit titles (`feat: ...`, `fix: ...`) — the PR title is the changelog entry.
 
@@ -52,7 +52,7 @@ Run from anywhere inside the repo; they locate the repo root themselves.
    ```bash
    node .claude/skills/release/scripts/bump-version.mjs patch
    ```
-5. **Only if the skill now names a command or behavior that older CLIs lack:** raise the minimum in `metadata.heptabase-cli-version-range` in `skills/heptabase-cli/SKILL.md` (e.g. `>=0.10.0` → `>=0.12.0`), in both the frontmatter and the prose sentence under Prerequisites that repeats it. Preflight verifies they agree. A newer CLI alone is not a reason to raise it.
+5. **Only if the skill now names a command or behavior that older CLIs lack:** raise the minimum in `metadata.heptabase-cli-version-range` in `skills/heptabase-cli/SKILL.md` (e.g. `>=0.10.0` → `>=1.120.0`), in both the frontmatter and the prose sentence under Prerequisites that repeats it. Preflight verifies they agree. A newer CLI alone is not a reason to raise it.
 6. **Commit the bump** (and any CLI-range edit). Preflight requires a clean tree, so do not run it against uncommitted manifest edits.
 7. **Run preflight** and fix any FAILs:
    ```bash
